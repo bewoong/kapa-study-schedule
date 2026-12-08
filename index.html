@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>감평 2차 공부 스케줄</title>
+<title>동차 공부 스케줄</title>
 <style>
   :root {
     --bg: #f6f7fb;
@@ -703,7 +703,7 @@
 <div class="app">
   <header class="header">
     <div class="title-wrap">
-      <h1>📚 감평 2차 공부 스케줄</h1>
+      <h1>📚 동차 공부 스케줄</h1>
       <p class="subtitle">할 일 체크 · 과목별 회독 수 · 주차별 이론 목차시험 단원</p>
     </div>
     <div class="today-pill" id="todayBadge">—</div>
@@ -711,8 +711,8 @@
 
   <section class="kpi-grid">
     <div class="kpi-card">
-      <div class="kpi-val" id="kpiTodo">0 / 4</div>
-      <div class="kpi-label">오늘 할 일 완료</div>
+      <div class="kpi-val" id="kpiTodo">0 / 2</div>
+      <div class="kpi-label">할 일 완료</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-val" id="kpiTheoryCh">—</div>
@@ -733,12 +733,12 @@
   <section class="panel active" id="panel-today">
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">✅ 오늘 할 일 목록</h2>
-        <span class="card-badge" id="routineDateLabel">고정 루틴</span>
+        <h2 class="card-title">✅ 할 일 목록</h2>
+        <span class="card-badge" id="routineDateLabel">2~3주 목표</span>
       </div>
       <div class="todo-list" id="todoList"></div>
       <div class="add-row">
-        <input class="add-input" id="newTodoInput" type="text" placeholder="오늘 추가할 공부나 할 일 입력 (예: 법규 1-8 복습)">
+        <input class="add-input" id="newTodoInput" type="text" placeholder="앞으로 2~3주 내 할 일 추가 (예: 법규 판례 정리)">
         <button class="add-btn" id="addTodoBtn">추가</button>
       </div>
     </div>
@@ -811,10 +811,8 @@
   const TODAY_DOW = DOW_KR[NOW.getDay()];
 
   const FIXED_TODOS = [
-    { id: 'todo_law', tag: '법규', cls: 'tag-law', time: '09:00~15:30', title: '법규 2차 회독 & 답안 연습', sub: '11:30 점심' },
-    { id: 'todo_theory', tag: '이론', cls: 'tag-theory', time: '15:30~17:30', title: '이론 복습 & 아침 논술 단원 정리', sub: '오늘 단원 복습' },
-    { id: 'todo_practice', tag: '실무', cls: 'tag-practice', time: '18:30~22:00', title: '실무 문제 풀이 & 유형별 서브노트', sub: '저녁 집중 시간' },
-    { id: 'todo_review', tag: '마무리', cls: 'tag-review', time: '22:00~23:00', title: '하루 마무리 정리 · 오답 체크', sub: '취침 전 1시간 정리' }
+    { id: 'todo_practice_sub', tag: '실무', cls: 'tag-practice', time: '2~3주 내', title: '실무 서브노트 완성', sub: '유형별 정리 마무리' },
+    { id: 'todo_theory_sub', tag: '이론', cls: 'tag-theory', time: '2~3주 내', title: '이론 서브노트 완성', sub: '단권화 마무리' }
   ];
 
   const SUBJECTS = [
