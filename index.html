@@ -437,6 +437,45 @@
     outline: none;
   }
 
+  /* Subject Status */
+  .plan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .plan-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 9px 11px;
+  }
+
+  .plan-row .subj-tag {
+    flex-shrink: 0;
+    min-width: 88px;
+    text-align: center;
+  }
+
+  .plan-input {
+    flex: 1;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .plan-input:focus {
+    outline: 2px solid var(--accent-soft);
+    border-color: var(--accent);
+  }
+
   /* Chapter Pills */
   .chapter-pills {
     display: grid;
@@ -719,7 +758,7 @@
   <header class="header">
     <div class="title-wrap">
       <h1>📚 동차 공부 스케줄</h1>
-      <p class="subtitle">할 일 체크 · 과목별 회독 수 · 주차별 이론 목차시험 단원</p>
+      <p class="subtitle">할 일 체크 · 과목별 현황 · 주차별 이론 단원 순환</p>
     </div>
     <div class="today-pill" id="todayBadge">—</div>
   </header>
@@ -734,17 +773,17 @@
       <div class="kpi-label">오늘 아침 이론 단원</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-val" id="kpiRounds">법0 · 이0 · 실0</div>
-      <div class="kpi-label">과목별 현재 회독</div>
+      <div class="kpi-val" id="kpiRounds">입력 0 / 8과목</div>
+      <div class="kpi-label">동차 과목 현황</div>
     </div>
   </section>
 
   <nav class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="today">할 일 · 회독 수</button>
+    <button class="tab-btn active" data-tab="today">할 일 · 과목 현황</button>
     <button class="tab-btn" data-tab="schedule">이론 단원 · 주차표</button>
   </nav>
 
-  <!-- TAB 1: 할 일 & 회독 수 -->
+  <!-- TAB 1: 할 일 & 과목 현황 -->
   <section class="panel active" id="panel-today">
     <div class="card">
       <div class="card-head">
@@ -760,16 +799,27 @@
 
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">🔄 2차 과목별 회독 수</h2>
+        <h2 class="card-title">📘 1차 과목별 현재 진행 중</h2>
         <span class="card-badge">자동 저장</span>
       </div>
-      <div class="rounds-grid" id="roundsGrid"></div>
+      <div class="plan-list" id="p1Status"></div>
+    </div>
 
-      <div style="margin-top: 16px;">
-        <div style="font-size: 13px; font-weight: 700; margin-bottom: 4px;">이론 총론 1~7단원 이번 주 회독 체크</div>
-        <div style="font-size: 12px; color: var(--text-muted);">아침 8시 논술·목차시험 기준 단원별로 끝낸 것을 눌러 표시하세요.</div>
-        <div class="chapter-pills" id="chapterPills"></div>
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">📍 2차 과목별 현재 진행 중</h2>
+        <span class="card-badge">자동 저장</span>
       </div>
+      <div class="plan-list" id="p2Status"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">🔁 이론 총론 1~7단원 회독 체크</h2>
+        <span class="card-badge">이번 주</span>
+      </div>
+      <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">아침 8시 논술·목차시험 기준 단원별로 끝낸 것을 눌러 표시하세요.</div>
+      <div class="chapter-pills" id="chapterPills"></div>
     </div>
   </section>
 
@@ -829,11 +879,20 @@
     { id: 'todo_theory_sub', tag: '이론', cls: 'tag-theory', time: '2~3주 내', title: '이론 서브노트 완성', sub: '단권화 마무리' }
   ];
 
-  const SUBJECTS = [
-    { key: 'law', name: '법규', cls: 'tag-law', defRound: 0, defNote: '' },
-    { key: 'theory', name: '이론', cls: 'tag-theory', defRound: 0, defNote: '' },
-    { key: 'practice', name: '실무', cls: 'tag-practice', defRound: 0, defNote: '' }
-  ];
+  const PLAN_GROUPS = {
+    p1: [
+      { key: 'p1_civil', name: '민법', cls: 'tag-law' },
+      { key: 'p1_econ', name: '경제학원론', cls: 'tag-law' },
+      { key: 'p1_realestate', name: '부동산학원론', cls: 'tag-law' },
+      { key: 'p1_law', name: '관계법규', cls: 'tag-law' },
+      { key: 'p1_acct', name: '회계학', cls: 'tag-law' }
+    ],
+    p2: [
+      { key: 'p2_practice', name: '감정평가실무', cls: 'tag-practice' },
+      { key: 'p2_theory', name: '감정평가이론', cls: 'tag-theory' },
+      { key: 'p2_law', name: '감정평가법규', cls: 'tag-law' }
+    ]
+  };
 
   const CHAPTERS = [
     { id: 'ch1', name: '1. 토지 등', pages: 'p.1~3', hw: true, desc: '부동산 개념·분류·종별과 유형·토지/건물 특성' },
@@ -990,54 +1049,38 @@
     renderTodos();
   }
 
-  function renderRounds() {
-    const grid = document.getElementById('roundsGrid');
-    grid.innerHTML = '';
-    const summary = [];
+  function allPlanSubjects() {
+    return [...PLAN_GROUPS.p1, ...PLAN_GROUPS.p2];
+  }
 
-    SUBJECTS.forEach(s => {
-      const storedR = localStorage.getItem('round_' + s.key);
-      const count = storedR !== null ? parseInt(storedR, 10) : s.defRound;
-      const storedN = localStorage.getItem('note_' + s.key);
-      const note = storedN !== null ? storedN : s.defNote;
-      summary.push(`${s.name[0]}${count}`);
+  function updatePlanKpi() {
+    const all = allPlanSubjects();
+    const filled = all.filter(s => (localStorage.getItem(s.key) || '').trim() !== '').length;
+    document.getElementById('kpiRounds').textContent = `입력 ${filled} / ${all.length}과목`;
+  }
 
-      const box = document.createElement('div');
-      box.className = 'round-box';
-      box.innerHTML = `
-        <div class="round-head">
-          <span class="round-name">${s.name}</span>
-          <span class="subj-tag ${s.cls}">${count}회독</span>
-        </div>
-        <div class="round-ctrl">
-          <button class="cnt-btn" data-act="minus">−</button>
-          <span class="cnt-num">${count}회독</span>
-          <button class="cnt-btn" data-act="plus">+</button>
-        </div>
-        <input class="round-note" type="text" value="${escapeAttr(note)}" placeholder="현재 진도 메모 (예: 1기 복습)">
-      `;
-
-      box.querySelector('[data-act="minus"]').addEventListener('click', () => {
-        const next = Math.max(0, count - 1);
-        localStorage.setItem('round_' + s.key, String(next));
-        renderRounds();
+  function renderPlanStatus() {
+    ['p1', 'p2'].forEach(group => {
+      const wrap = document.getElementById(group + 'Status');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      PLAN_GROUPS[group].forEach(s => {
+        const val = localStorage.getItem(s.key) || '';
+        const row = document.createElement('div');
+        row.className = 'plan-row';
+        row.innerHTML = `
+          <span class="subj-tag ${s.cls}">${s.name}</span>
+          <input class="plan-input" type="text" value="${escapeAttr(val)}" placeholder="현재 하고 있는 것 입력 (예: 기본서 복습, 기출 풀이)">
+        `;
+        const inp = row.querySelector('.plan-input');
+        inp.addEventListener('input', () => {
+          localStorage.setItem(s.key, inp.value);
+          updatePlanKpi();
+        });
+        wrap.appendChild(row);
       });
-
-      box.querySelector('[data-act="plus"]').addEventListener('click', () => {
-        const next = count + 1;
-        localStorage.setItem('round_' + s.key, String(next));
-        renderRounds();
-      });
-
-      const noteInput = box.querySelector('.round-note');
-      noteInput.addEventListener('change', () => {
-        localStorage.setItem('note_' + s.key, noteInput.value);
-      });
-
-      grid.appendChild(box);
     });
-
-    document.getElementById('kpiRounds').textContent = summary.join(' · ');
+    updatePlanKpi();
   }
 
   function renderChapters() {
@@ -1161,7 +1204,7 @@
   document.getElementById('kpiTheoryCh').textContent = todayChapter ? stripNo(todayChapter.name) : '휴식 (시험 없음)';
 
   renderTodos();
-  renderRounds();
+  renderPlanStatus();
   renderChapters();
   renderRotationTable();
   renderCalendar();
