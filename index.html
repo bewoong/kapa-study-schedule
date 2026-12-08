@@ -74,11 +74,97 @@
   /* Header */
   .header {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px 12px;
     margin-bottom: 16px;
   }
+
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  /* D-Day badges */
+  .dday-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  .dday-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 76px;
+    padding: 5px 9px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    user-select: none;
+    text-align: center;
+    transition: border-color 0.15s ease;
+  }
+
+  .dday-badge.editing {
+    border-color: var(--accent);
+    min-width: 118px;
+  }
+
+  .dday-name {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .dday-val {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .dday-badge.exam1 .dday-val { color: var(--law); }
+  .dday-badge.exam2 .dday-val { color: var(--theory); }
+
+  .dday-date {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 9.5px;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+
+  .dday-badge.is-dday {
+    border-color: var(--danger);
+  }
+
+  .dday-badge.is-dday .dday-val { color: var(--danger); }
+
+  .dday-badge.is-past .dday-val { color: var(--text-muted); }
+
+  .dday-input {
+    display: none;
+    width: 100%;
+    margin-top: 2px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11px;
+    padding: 0;
+    outline: none;
+  }
+
+  .dday-badge.editing .dday-input { display: block; }
+  .dday-badge.editing .dday-val,
+  .dday-badge.editing .dday-date { display: none; }
 
   .title-wrap h1 {
     font-family: 'Jua', 'Pretendard', sans-serif;
@@ -723,6 +809,156 @@
     color: var(--text-muted);
   }
 
+  /* Monthly 1st/2nd round ratio */
+  .ratio-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .ratio-legend .lg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 600;
+  }
+
+  .ratio-legend .lg {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .ratio-legend .lg.p1 { background: var(--law); }
+  .ratio-legend .lg.p2 { background: var(--theory); }
+
+  .ratio-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ratio-row {
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+
+  .ratio-row.now {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .ratio-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+
+  .ratio-month {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .now-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .ratio-bar {
+    display: flex;
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--border);
+  }
+
+  .ratio-seg {
+    height: 100%;
+    transition: width 0.2s ease;
+  }
+
+  .ratio-seg.p1 { background: var(--law); }
+  .ratio-seg.p2 { background: var(--theory); }
+
+  .ratio-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 7px;
+  }
+
+  .ratio-nums {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .ratio-nums .n1 { color: var(--law); }
+  .ratio-nums .n2 { color: var(--theory); }
+  .ratio-nums .sep { color: var(--text-muted); font-weight: 500; }
+
+  .ratio-btns {
+    display: inline-flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .r-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    min-width: 42px;
+  }
+
+  .r-btn:active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .ratio-note {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 600px) {
+    .header-right {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      margin-left: 0;
+      gap: 8px;
+    }
+  }
+
   .footer-actions {
     display: flex;
     justify-content: center;
@@ -760,7 +996,23 @@
       <h1>📚 동차 공부 스케줄</h1>
       <p class="subtitle">할 일 체크 · 과목별 현황 · 주차별 이론 단원 순환</p>
     </div>
-    <div class="today-pill" id="todayBadge">—</div>
+    <div class="header-right">
+      <div class="today-pill" id="todayBadge">—</div>
+      <div class="dday-row">
+        <div class="dday-badge exam1" id="ddayBadge1" title="눌러서 1차 시험일 수정 (기본 2027-04-03)" role="button" tabindex="0">
+          <span class="dday-name">1차</span>
+          <span class="dday-val" id="ddayVal1">D—</span>
+          <span class="dday-date" id="ddayDate1">2027.04.03</span>
+          <input class="dday-input" id="ddayInput1" type="date" value="2027-04-03" aria-label="1차 시험일">
+        </div>
+        <div class="dday-badge exam2" id="ddayBadge2" title="눌러서 2차 시험일 수정 (기본 2027-07-17)" role="button" tabindex="0">
+          <span class="dday-name">2차</span>
+          <span class="dday-val" id="ddayVal2">D—</span>
+          <span class="dday-date" id="ddayDate2">2027.07.17</span>
+          <input class="dday-input" id="ddayInput2" type="date" value="2027-07-17" aria-label="2차 시험일">
+        </div>
+      </div>
+    </div>
   </header>
 
   <section class="kpi-grid">
@@ -820,6 +1072,19 @@
       </div>
       <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">아침 8시 논술·목차시험 기준 단원별로 끝낸 것을 눌러 표시하세요.</div>
       <div class="chapter-pills" id="chapterPills"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">📅 월별 1·2차 공부 비율 (12~4월)</h2>
+        <span class="card-badge" id="ratioBadge">동차 추천 · 자동 저장</span>
+      </div>
+      <div class="ratio-legend">
+        <span class="lg-item"><i class="lg p1"></i>1차</span>
+        <span class="lg-item"><i class="lg p2"></i>2차</span>
+        <span>−5% / +5%로 1차 비중을 조절하세요.</span>
+      </div>
+      <div class="ratio-list" id="ratioList"></div>
     </div>
   </section>
 
@@ -902,6 +1167,22 @@
     { id: 'ch5', name: '5. 시장·경기변동', pages: 'p.18~22', hw: true, desc: '시장 특성·시장실패와 정부개입·효율성·경기변동' },
     { id: 'ch6', name: '6. 지역·시장분석·금융', pages: 'p.23~30', hw: false, desc: '인근·유사·동일수급권·생애주기·시장분석 7단계·증권화' },
     { id: 'ch7', name: '7. 개론 & 3방식·조정', pages: 'p.31~42', hw: false, desc: '개념·직업윤리·절차·3방식 병용·시산가액 조정' }
+  ];
+
+  // 1·2차 시험 D-Day (기본 예상일, 배지를 눌러 수정 가능)
+  const DDAY_EXAMS = [
+    { id: 1, key: 'dday_exam1', name: '1차', def: '2027-04-03' },
+    { id: 2, key: 'dday_exam2', name: '2차', def: '2027-07-17' }
+  ];
+
+  // 12~4월 1차 : 2차 공부 비율 (1차 비중 %, 나머지는 2차)
+  // 2027-12-09 사용자 지정: 12월 20 → 1월 40 → 2월 60 → 3월 80 → 4월 100
+  const MONTH_RATIOS = [
+    { id: 'm12', label: '12월', month: 12, def: 20, note: '2차 서브노트 완성 + 1차 감 유지' },
+    { id: 'm1', label: '1월', month: 1, def: 40, note: '1차 안키·기출 가동 + 2차 순환' },
+    { id: 'm2', label: '2월', month: 2, def: 60, note: '1차 비중 역전' },
+    { id: 'm3', label: '3월', month: 3, def: 80, note: '3월 후반부터 1차만 집중' },
+    { id: 'm4', label: '4월', month: 4, def: 100, note: '1차 시험 올인 → 시험 후 2차 전환' }
   ];
 
   // 월~토 6일 순환: 일요일은 목차시험 없음(휴식), 월~토마다 1~7단원이 하루씩 밀려 순환
@@ -1190,6 +1471,177 @@
   }
 
 
+  // ---------- 1·2차 D-Day ----------
+  function parseDateStr(str) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || '').trim());
+    if (!m) return null;
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  function isoOf(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function dotOf(d) {
+    return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function examDateOf(ex) {
+    return parseDateStr(localStorage.getItem(ex.key)) || parseDateStr(ex.def);
+  }
+
+  function ddayInfo(target) {
+    const today = dateAtMidnight(new Date());
+    const diff = Math.round((dateAtMidnight(target).getTime() - today.getTime()) / 86400000);
+    let text;
+    if (diff > 0) text = 'D-' + diff;
+    else if (diff === 0) text = 'D-Day';
+    else text = 'D+' + (-diff);
+    return { text, diff };
+  }
+
+  function renderDday() {
+    DDAY_EXAMS.forEach(ex => {
+      const badge = document.getElementById('ddayBadge' + ex.id);
+      const valEl = document.getElementById('ddayVal' + ex.id);
+      const dateEl = document.getElementById('ddayDate' + ex.id);
+      const input = document.getElementById('ddayInput' + ex.id);
+      if (!badge || !valEl || !dateEl || !input) return;
+
+      const target = examDateOf(ex);
+      if (badge.classList.contains('editing')) return;
+      input.value = isoOf(target);
+      const info = ddayInfo(target);
+      valEl.textContent = info.text;
+      dateEl.textContent = dotOf(target);
+      badge.classList.toggle('is-dday', info.diff === 0);
+      badge.classList.toggle('is-past', info.diff < 0);
+    });
+  }
+
+  function openDdayEdit(ex) {
+    const badge = document.getElementById('ddayBadge' + ex.id);
+    const input = document.getElementById('ddayInput' + ex.id);
+    badge.classList.add('editing');
+    input.value = isoOf(examDateOf(ex));
+    input.focus();
+    if (typeof input.showPicker === 'function') {
+      try { input.showPicker(); } catch (e) { /* 미지원 브라우저는 직접 선택 */ }
+    }
+  }
+
+  function closeDdayEdit(ex) {
+    const badge = document.getElementById('ddayBadge' + ex.id);
+    if (!badge.classList.contains('editing')) return;
+    badge.classList.remove('editing');
+    renderDday();
+  }
+
+  function bindDday() {
+    DDAY_EXAMS.forEach(ex => {
+      const badge = document.getElementById('ddayBadge' + ex.id);
+      const input = document.getElementById('ddayInput' + ex.id);
+      if (!badge || !input) return;
+
+      badge.addEventListener('click', (e) => {
+        if (e.target === input) return;
+        if (badge.classList.contains('editing')) closeDdayEdit(ex);
+        else openDdayEdit(ex);
+      });
+
+      badge.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        if (badge.classList.contains('editing')) closeDdayEdit(ex);
+        else openDdayEdit(ex);
+      });
+
+      input.addEventListener('change', () => {
+        const picked = parseDateStr(input.value);
+        if (picked) localStorage.setItem(ex.key, isoOf(picked));
+        closeDdayEdit(ex);
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeDdayEdit(ex);
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      DDAY_EXAMS.forEach(ex => {
+        const badge = document.getElementById('ddayBadge' + ex.id);
+        if (badge && badge.classList.contains('editing') && !badge.contains(e.target)) {
+          closeDdayEdit(ex);
+        }
+      });
+    });
+  }
+
+  // ---------- 12~4월 1·2차 비율 ----------
+  function getP1Ratio(item) {
+    const raw = parseInt(localStorage.getItem('ratio_' + item.id), 10);
+    if (!Number.isFinite(raw)) return item.def;
+    return Math.min(100, Math.max(0, raw));
+  }
+
+  function setP1Ratio(item, next) {
+    const val = Math.min(100, Math.max(0, Math.round(next)));
+    localStorage.setItem('ratio_' + item.id, String(val));
+    renderRatios();
+  }
+
+  function renderRatios() {
+    const list = document.getElementById('ratioList');
+    if (!list) return;
+    list.innerHTML = '';
+    const thisMonth = NOW.getMonth() + 1;
+
+    MONTH_RATIOS.forEach(item => {
+      const p1 = getP1Ratio(item);
+      const p2 = 100 - p1;
+      const isNow = thisMonth === item.month;
+
+      const row = document.createElement('div');
+      row.className = 'ratio-row' + (isNow ? ' now' : '');
+      row.innerHTML = `
+        <div class="ratio-top">
+          <span class="ratio-month">${item.label}</span>
+          ${isNow ? '<span class="now-badge">이번 달</span>' : ''}
+        </div>
+        <div class="ratio-bar" role="img" aria-label="${item.label} 1차 ${p1}%, 2차 ${p2}%">
+          <div class="ratio-seg p1" style="width:${p1}%"></div>
+          <div class="ratio-seg p2" style="width:${p2}%"></div>
+        </div>
+        <div class="ratio-foot">
+          <span class="ratio-nums"><b class="n1">1차 ${p1}%</b><span class="sep">:</span><b class="n2">2차 ${p2}%</b></span>
+          <span class="ratio-btns">
+            <button class="r-btn" data-month="${item.id}" data-delta="-5" aria-label="${item.label} 1차 비중 5% 줄이기">−5%</button>
+            <button class="r-btn" data-month="${item.id}" data-delta="5" aria-label="${item.label} 1차 비중 5% 늘리기">+5%</button>
+          </span>
+        </div>
+        <div class="ratio-note">${escapeHtml(item.note)}</div>
+      `;
+      list.appendChild(row);
+    });
+
+    const badge = document.getElementById('ratioBadge');
+    if (badge) badge.textContent = '동차 추천 · 자동 저장';
+  }
+
+  function bindRatios() {
+    const list = document.getElementById('ratioList');
+    if (!list) return;
+    list.addEventListener('click', (e) => {
+      const btn = e.target.closest('.r-btn');
+      if (!btn) return;
+      const item = MONTH_RATIOS.find(m => m.id === btn.dataset.month);
+      if (!item) return;
+      const delta = parseInt(btn.dataset.delta, 10) || 0;
+      setP1Ratio(item, getP1Ratio(item) + delta);
+    });
+  }
+
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
   }
@@ -1209,6 +1661,10 @@
   renderRotationTable();
   renderCalendar();
   renderWeeklyPlans();
+  renderDday();
+  bindDday();
+  renderRatios();
+  bindRatios();
 })();
 </script>
 </body>
