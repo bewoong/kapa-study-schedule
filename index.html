@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>감평 2차 공부 스케줄</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-2: #f0f2f8;
+    --border: #e3e6ef;
+    --text: #181c26;
+    --text-muted: #646b7d;
+    --accent: #2563eb;
+    --accent-soft: rgba(37, 99, 235, 0.1);
+    --law: #2563eb;
+    --law-bg: rgba(37, 99, 235, 0.1);
+    --theory: #059669;
+    --theory-bg: rgba(5, 150, 105, 0.1);
+    --practice: #d97706;
+    --practice-bg: rgba(217, 119, 6, 0.12);
+    --review: #7c3aed;
+    --review-bg: rgba(124, 58, 237, 0.1);
+    --danger: #dc2626;
+    --shadow: 0 2px 10px rgba(24, 28, 38, 0.05);
+    --radius: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1219;
+      --surface: #181d27;
+      --surface-2: #212735;
+      --border: #2b3244;
+      --text: #eef1f7;
+      --text-muted: #9aa3b8;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.15);
+      --law: #60a5fa;
+      --law-bg: rgba(96, 165, 250, 0.15);
+      --theory: #34d399;
+      --theory-bg: rgba(52, 211, 153, 0.15);
+      --practice: #fbbf24;
+      --practice-bg: rgba(251, 191, 36, 0.15);
+      --review: #a78bfa;
+      --review-bg: rgba(167, 139, 250, 0.15);
+      --danger: #f87171;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+
+  .app {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .title-wrap h1 {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .today-pill {
+    flex-shrink: 0;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+  }
+
+  /* Summary KPIs */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .kpi-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .kpi-val {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 2px;
+  }
+
+  .kpi-label {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 9px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .panel {
+    display: none;
+  }
+
+  .panel.active {
+    display: block;
+  }
+
+  /* Cards & Sections */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .card-badge {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+  }
+
+  /* Todo List */
+  .todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .todo-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 12px;
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+
+  .todo-item.checked {
+    opacity: 0.62;
+    border-color: var(--border);
+    background: transparent;
+  }
+
+  .todo-item.checked .todo-main {
+    text-decoration: line-through;
+  }
+
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    transition: all 0.15s ease;
+  }
+
+  .todo-item.checked .check-box {
+    background: var(--theory);
+    border-color: var(--theory);
+  }
+
+  .todo-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .todo-top {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .subj-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  .tag-law { background: var(--law-bg); color: var(--law); }
+  .tag-theory { background: var(--theory-bg); color: var(--theory); }
+  .tag-practice { background: var(--practice-bg); color: var(--practice); }
+  .tag-review { background: var(--review-bg); color: var(--review); }
+
+  .todo-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .todo-main {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .todo-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+
+  .del-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 15px;
+    padding: 4px 6px;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+
+  .del-btn:hover {
+    color: var(--danger);
+    background: var(--surface);
+  }
+
+  .add-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .add-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    outline: none;
+  }
+
+  .add-input:focus {
+    border-color: var(--accent);
+  }
+
+  .add-btn {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 0 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Round Counters */
+  .rounds-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @media (max-width: 640px) {
+    .rounds-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .round-box {
+    background: var(--surface-2);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .round-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .round-name {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .round-ctrl {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+  }
+
+  .cnt-btn {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cnt-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .round-note {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    outline: none;
+  }
+
+  /* Chapter Pills */
+  .chapter-pills {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .ch-pill {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .ch-pill.done {
+    background: var(--theory-bg);
+    border-color: var(--theory);
+    color: var(--theory);
+  }
+
+  /* Weekly Rotation Table */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 0 -4px;
+    padding: 0 4px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  th {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  tr.today-row {
+    background: var(--accent-soft);
+  }
+
+  tr.today-row td:first-child {
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .page-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .hw-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .hw-on { background: var(--theory-bg); color: var(--theory); }
+  .hw-off { background: var(--surface-2); color: var(--text-muted); }
+
+  /* December Calendar */
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .cal-dow {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 4px 0;
+  }
+
+  .cal-dow.sun { color: var(--danger); }
+  .cal-dow.sat { color: var(--accent); }
+
+  .cal-cell {
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 6px 5px;
+    min-height: 66px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    cursor: pointer;
+    font-size: 11px;
+  }
+
+  .cal-cell.empty {
+    background: transparent;
+    cursor: default;
+  }
+
+  .cal-cell.today {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .cal-cell.selected {
+    box-shadow: inset 0 0 0 2px var(--text);
+  }
+
+  .cal-day {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .cal-ch {
+    font-size: 10px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+
+  .cal-detail {
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--surface-2);
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  /* Weekly Plan Rows */
+  .week-card {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+
+  .week-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .week-name {
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .week-goal-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    outline: none;
+  }
+
+  /* Score Chart */
+  .chart-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 150px;
+    padding: 18px 4px 4px;
+    overflow-x: auto;
+  }
+
+  .bar-col {
+    flex: 1;
+    min-width: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .bar-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .bar-fill {
+    width: 100%;
+    max-width: 24px;
+    border-radius: 6px 6px 3px 3px;
+    background: var(--accent);
+    transition: height 0.2s ease;
+  }
+
+  .bar-fill.best {
+    background: var(--theory);
+  }
+
+  .bar-lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .footer-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+  }
+
+  .prompt-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+  }
+
+  .web-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.5;
+    padding: 0 8px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="title-wrap">
+      <h1>📚 감평 2차 공부 스케줄</h1>
+      <p class="subtitle">할 일 체크 · 과목별 회독 수 · 주차별 이론 목차시험 단원</p>
+    </div>
+    <div class="today-pill" id="todayBadge">—</div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-val" id="kpiTodo">0 / 4</div>
+      <div class="kpi-label">오늘 할 일 완료</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" id="kpiTheoryCh">—</div>
+      <div class="kpi-label">오늘 아침 이론 단원</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" id="kpiRounds">법0 · 이0 · 실0</div>
+      <div class="kpi-label">과목별 현재 회독</div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="today">할 일 · 회독 수</button>
+    <button class="tab-btn" data-tab="schedule">이론 단원 · 주차표</button>
+  </nav>
+
+  <!-- TAB 1: 할 일 & 회독 수 -->
+  <section class="panel active" id="panel-today">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">✅ 오늘 할 일 목록</h2>
+        <span class="card-badge" id="routineDateLabel">고정 루틴</span>
+      </div>
+      <div class="todo-list" id="todoList"></div>
+      <div class="add-row">
+        <input class="add-input" id="newTodoInput" type="text" placeholder="오늘 추가할 공부나 할 일 입력 (예: 법규 1-8 복습)">
+        <button class="add-btn" id="addTodoBtn">추가</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">🔄 2차 과목별 회독 수</h2>
+        <span class="card-badge">자동 저장</span>
+      </div>
+      <div class="rounds-grid" id="roundsGrid"></div>
+
+      <div style="margin-top: 16px;">
+        <div style="font-size: 13px; font-weight: 700; margin-bottom: 4px;">이론 총론 1~7단원 이번 주 회독 체크</div>
+        <div style="font-size: 12px; color: var(--text-muted);">아침 8시 논술·목차시험 기준 단원별로 끝낸 것을 눌러 표시하세요.</div>
+        <div class="chapter-pills" id="chapterPills"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 주차별 이론 단원표 & 12월 달력 -->
+  <section class="panel" id="panel-schedule">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">📖 요일별 이론 목차시험 단원표</h2>
+        <span class="card-badge">평일 20점 숙제 · 주말 글만</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>요일</th>
+              <th>이론 단원 (서브노트 순환)</th>
+              <th>범위</th>
+              <th>20점 숙제</th>
+            </tr>
+          </thead>
+          <tbody id="rotationTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">🗓️ 2026년 12월 주차별 스케줄</h2>
+        <span class="card-badge">날짜를 눌러 상세 확인</span>
+      </div>
+      <div class="cal-grid" id="decCalendar"></div>
+      <div class="cal-detail" id="calDetail">날짜를 누르면 그날의 이론 단원과 기록이 보입니다.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">🎯 12월 주차별 목표 메모</h2>
+        <span class="card-badge">직접 수정 가능</span>
+      </div>
+      <div id="weeklyPlans"></div>
+    </div>
+  </section>
+
+  <div class="footer-actions">
+    <span class="web-note">🌐 웹 버전입니다 · 체크 내용은 이 브라우저에 자동 저장됩니다. 피클 앱 미니앱과는 별도로 저장돼요.</span>
+  </div>
+</div>
+
+<script>
+(function() {
+  const NOW = new Date();
+  const DOW_KR = ['일', '월', '화', '수', '목', '금', '토'];
+  const CAL_YEAR = 2026;
+  const TODAY_DOW = DOW_KR[NOW.getDay()];
+
+  const FIXED_TODOS = [
+    { id: 'todo_law', tag: '법규', cls: 'tag-law', time: '09:00~15:30', title: '법규 2차 회독 & 답안 연습', sub: '11:30 점심' },
+    { id: 'todo_theory', tag: '이론', cls: 'tag-theory', time: '15:30~17:30', title: '이론 복습 & 아침 논술 단원 정리', sub: '오늘 단원 복습' },
+    { id: 'todo_practice', tag: '실무', cls: 'tag-practice', time: '18:30~22:00', title: '실무 문제 풀이 & 유형별 서브노트', sub: '저녁 집중 시간' },
+    { id: 'todo_review', tag: '마무리', cls: 'tag-review', time: '22:00~23:00', title: '하루 마무리 정리 · 오답 체크', sub: '취침 전 1시간 정리' }
+  ];
+
+  const SUBJECTS = [
+    { key: 'law', name: '법규', cls: 'tag-law', defRound: 0, defNote: '' },
+    { key: 'theory', name: '이론', cls: 'tag-theory', defRound: 0, defNote: '' },
+    { key: 'practice', name: '실무', cls: 'tag-practice', defRound: 0, defNote: '' }
+  ];
+
+  const CHAPTERS = [
+    { id: 'ch1', dow: '월', name: '1. 토지 등', pages: 'p.1~3', hw: true, desc: '부동산 개념·분류·종별과 유형·토지/건물 특성' },
+    { id: 'ch2', dow: '화', name: '2. 가치 및 가격', pages: 'p.3~11', hw: true, desc: '가치와 가격·가치다원론·시장가치·시외가치·가격형성과정' },
+    { id: 'ch3', dow: '수', name: '3. 가격제원칙', pages: 'p.12~14', hw: true, desc: '예측·변동·적합·대체·균형·기여·외부성 등' },
+    { id: 'ch4', dow: '목', name: '4. 최유효이용', pages: 'p.14~18', hw: true, desc: '개념·판정기준·장애요인·특수상황·일단지' },
+    { id: 'ch5', dow: '금', name: '5. 시장·경기변동', pages: 'p.18~22', hw: true, desc: '시장 특성·시장실패와 정부개입·효율성·경기변동' },
+    { id: 'ch6', dow: '토', name: '6. 지역·시장분석·금융', pages: 'p.23~30', hw: false, desc: '인근·유사·동일수급권·생애주기·시장분석 7단계·증권화' },
+    { id: 'ch7', dow: '일', name: '7. 개론 & 3방식·조정', pages: 'p.31~42', hw: false, desc: '개념·직업윤리·절차·3방식 병용·시산가액 조정' }
+  ];
+
+  const chapterByDow = {};
+  CHAPTERS.forEach(c => { chapterByDow[c.dow] = c; });
+
+  function stripNo(name) {
+    return name.replace(/^\d+\.\s*/, '');
+  }
+
+  function decInfo(day) {
+    const dow = DOW_KR[new Date(CAL_YEAR, 11, day).getDay()];
+    const ch = chapterByDow[dow];
+    if (!ch) return {};
+    return { ch: stripNo(ch.name), detail: `${dow}요일 이론 · ${ch.name} (${ch.pages})` };
+  }
+
+  const WEEKS = [
+    { id: 'w1', title: '12월 1주차 (12/1 ~ 12/6)', defGoal: '' },
+    { id: 'w2', title: '12월 2주차 (12/7 ~ 12/13)', defGoal: '' },
+    { id: 'w3', title: '12월 3주차 (12/14 ~ 12/20)', defGoal: '' },
+    { id: 'w4', title: '12월 4주차 (12/21 ~ 12/27)', defGoal: '' }
+  ];
+
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  function getCustomTodos() {
+    try {
+      const raw = localStorage.getItem('custom_todos');
+      return raw ? JSON.parse(raw) : [];
+    } catch { return []; }
+  }
+
+  function renderTodos() {
+    const list = document.getElementById('todoList');
+    list.innerHTML = '';
+    const custom = getCustomTodos();
+    const all = [...FIXED_TODOS, ...custom];
+    let doneCount = 0;
+
+    all.forEach(item => {
+      const isChecked = localStorage.getItem('chk_' + item.id) === '1';
+      if (isChecked) doneCount++;
+
+      const row = document.createElement('div');
+      row.className = 'todo-item' + (isChecked ? ' checked' : '');
+      row.innerHTML = `
+        <div class="check-box">${isChecked ? '✓' : ''}</div>
+        <div class="todo-body">
+          <div class="todo-top">
+            <span class="subj-tag ${item.cls || 'tag-review'}">${item.tag || '추가'}</span>
+            ${item.time ? `<span class="todo-time">${item.time}</span>` : ''}
+          </div>
+          <div class="todo-main">${escapeHtml(item.title)}</div>
+          ${item.sub ? `<div class="todo-sub">${escapeHtml(item.sub)}</div>` : ''}
+        </div>
+        ${item.custom ? `<button class="del-btn" title="삭제">✕</button>` : ''}
+      `;
+
+      row.addEventListener('click', (e) => {
+        if (e.target.classList.contains('del-btn')) return;
+        const next = localStorage.getItem('chk_' + item.id) === '1' ? '0' : '1';
+        localStorage.setItem('chk_' + item.id, next);
+        renderTodos();
+      });
+
+      const delBtn = row.querySelector('.del-btn');
+      if (delBtn) {
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const filtered = getCustomTodos().filter(c => c.id !== item.id);
+          localStorage.setItem('custom_todos', JSON.stringify(filtered));
+          localStorage.removeItem('chk_' + item.id);
+          renderTodos();
+        });
+      }
+
+      list.appendChild(row);
+    });
+
+    document.getElementById('kpiTodo').textContent = `${doneCount} / ${all.length}`;
+  }
+
+  document.getElementById('addTodoBtn').addEventListener('click', addCustomTodo);
+  document.getElementById('newTodoInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') addCustomTodo();
+  });
+
+  function addCustomTodo() {
+    const input = document.getElementById('newTodoInput');
+    const val = input.value.trim();
+    if (!val) return;
+    const custom = getCustomTodos();
+    custom.push({
+      id: 'c_' + Date.now(),
+      tag: '직접추가',
+      cls: 'tag-review',
+      title: val,
+      custom: true
+    });
+    localStorage.setItem('custom_todos', JSON.stringify(custom));
+    input.value = '';
+    renderTodos();
+  }
+
+  function renderRounds() {
+    const grid = document.getElementById('roundsGrid');
+    grid.innerHTML = '';
+    const summary = [];
+
+    SUBJECTS.forEach(s => {
+      const storedR = localStorage.getItem('round_' + s.key);
+      const count = storedR !== null ? parseInt(storedR, 10) : s.defRound;
+      const storedN = localStorage.getItem('note_' + s.key);
+      const note = storedN !== null ? storedN : s.defNote;
+      summary.push(`${s.name[0]}${count}`);
+
+      const box = document.createElement('div');
+      box.className = 'round-box';
+      box.innerHTML = `
+        <div class="round-head">
+          <span class="round-name">${s.name}</span>
+          <span class="subj-tag ${s.cls}">${count}회독</span>
+        </div>
+        <div class="round-ctrl">
+          <button class="cnt-btn" data-act="minus">−</button>
+          <span class="cnt-num">${count}회독</span>
+          <button class="cnt-btn" data-act="plus">+</button>
+        </div>
+        <input class="round-note" type="text" value="${escapeAttr(note)}" placeholder="현재 진도 메모 (예: 1기 복습)">
+      `;
+
+      box.querySelector('[data-act="minus"]').addEventListener('click', () => {
+        const next = Math.max(0, count - 1);
+        localStorage.setItem('round_' + s.key, String(next));
+        renderRounds();
+      });
+
+      box.querySelector('[data-act="plus"]').addEventListener('click', () => {
+        const next = count + 1;
+        localStorage.setItem('round_' + s.key, String(next));
+        renderRounds();
+      });
+
+      const noteInput = box.querySelector('.round-note');
+      noteInput.addEventListener('change', () => {
+        localStorage.setItem('note_' + s.key, noteInput.value);
+      });
+
+      grid.appendChild(box);
+    });
+
+    document.getElementById('kpiRounds').textContent = summary.join(' · ');
+  }
+
+  function renderChapters() {
+    const pills = document.getElementById('chapterPills');
+    pills.innerHTML = '';
+    CHAPTERS.forEach(ch => {
+      const done = localStorage.getItem('week_ch_' + ch.id) === '1';
+      const btn = document.createElement('button');
+      btn.className = 'ch-pill' + (done ? ' done' : '');
+      btn.innerHTML = `<span>${ch.dow} · ${ch.name}</span><span>${done ? '✓' : ''}</span>`;
+      btn.addEventListener('click', () => {
+        localStorage.setItem('week_ch_' + ch.id, done ? '0' : '1');
+        renderChapters();
+      });
+      pills.appendChild(btn);
+    });
+  }
+
+  function renderRotationTable() {
+    const tbody = document.getElementById('rotationTableBody');
+    tbody.innerHTML = '';
+    CHAPTERS.forEach(ch => {
+      const tr = document.createElement('tr');
+      if (ch.dow === TODAY_DOW) tr.className = 'today-row';
+      tr.innerHTML = `
+        <td>${ch.dow}${ch.dow === TODAY_DOW ? ' (오늘)' : ''}</td>
+        <td>
+          <strong>${ch.name}</strong>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">${ch.desc}</div>
+        </td>
+        <td class="page-badge">${ch.pages}</td>
+        <td><span class="hw-badge ${ch.hw ? 'hw-on' : 'hw-off'}">${ch.hw ? '20점 숙제' : '글만 발송'}</span></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderCalendar() {
+    const cal = document.getElementById('decCalendar');
+    cal.innerHTML = '';
+    const dows = ['월', '화', '수', '목', '금', '토', '일'];
+    dows.forEach((d, idx) => {
+      const el = document.createElement('div');
+      el.className = 'cal-dow' + (idx === 5 ? ' sat' : idx === 6 ? ' sun' : '');
+      el.textContent = d;
+      cal.appendChild(el);
+    });
+
+    const isThisMonth = NOW.getFullYear() === CAL_YEAR && NOW.getMonth() === 11;
+    const initialDay = isThisMonth ? Math.min(NOW.getDate(), 31) : 1;
+
+    // 2026-12-01 is Tuesday (index 1 in Mon..Sun) -> 1 empty cell (11/30 Mon)
+    const empty = document.createElement('div');
+    empty.className = 'cal-cell empty';
+    cal.appendChild(empty);
+
+    for (let day = 1; day <= 31; day++) {
+      const info = decInfo(day);
+      const cell = document.createElement('div');
+      cell.className = 'cal-cell' + (day === initialDay ? ' today selected' : '');
+      cell.dataset.day = day;
+
+      cell.innerHTML = `
+        <div class="cal-day">${day}</div>
+        <div class="cal-ch">${info.ch || ''}</div>
+      `;
+
+      cell.addEventListener('click', () => {
+        document.querySelectorAll('.cal-cell').forEach(c => c.classList.remove('selected'));
+        cell.classList.add('selected');
+        showDayDetail(day);
+      });
+
+      cal.appendChild(cell);
+    }
+
+    showDayDetail(initialDay);
+  }
+
+  function showDayDetail(day) {
+    const info = decInfo(day);
+    const detail = document.getElementById('calDetail');
+    detail.innerHTML = `<strong>12월 ${day}일 · ${info.ch || ''}</strong><div style="margin-top:4px; color:var(--text-muted);">${info.detail || ''}</div>`;
+  }
+
+  function renderWeeklyPlans() {
+    const wrap = document.getElementById('weeklyPlans');
+    wrap.innerHTML = '';
+    WEEKS.forEach(w => {
+      const stored = localStorage.getItem('wgoal_' + w.id);
+      const val = stored !== null ? stored : w.defGoal;
+      const card = document.createElement('div');
+      card.className = 'week-card';
+      card.innerHTML = `
+        <div class="week-card-head">
+          <span class="week-name">${w.title}</span>
+        </div>
+        <input class="week-goal-input" type="text" value="${escapeAttr(val)}" placeholder="주간 목표 입력 (예: 1기 복습)">
+      `;
+      const inp = card.querySelector('.week-goal-input');
+      inp.addEventListener('change', () => {
+        localStorage.setItem('wgoal_' + w.id, inp.value);
+      });
+      wrap.appendChild(card);
+    });
+  }
+
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  function escapeAttr(str) {
+    return escapeHtml(str);
+  }
+
+  document.getElementById('todayBadge').textContent =
+    `${NOW.getFullYear()}.${String(NOW.getMonth() + 1).padStart(2, '0')}.${String(NOW.getDate()).padStart(2, '0')} (${TODAY_DOW})`;
+  const todayChapter = CHAPTERS.find(c => c.dow === TODAY_DOW);
+  document.getElementById('kpiTheoryCh').textContent = todayChapter ? stripNo(todayChapter.name) : '—';
+
+  renderTodos();
+  renderRounds();
+  renderChapters();
+  renderRotationTable();
+  renderCalendar();
+  renderWeeklyPlans();
+})();
+</script>
+</body>
+</html>
