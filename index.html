@@ -1356,7 +1356,7 @@
 
   function autoGrow(el) {
     el.style.height = 'auto';
-    el.style.height = el.scrollHeight + 'px';
+    el.style.height = (el.scrollHeight + 2) + 'px';
   }
 
   function updatePlanKpi() {
@@ -1379,13 +1379,14 @@
           <textarea class="plan-input" rows="1" placeholder="현재 하고 있는 것 입력 (예: 기본서 복습, 기출 풀이)">${escapeHtml(val)}</textarea>
         `;
         const inp = row.querySelector('.plan-input');
-        autoGrow(inp);
         inp.addEventListener('input', () => {
           localStorage.setItem(s.key, inp.value);
           autoGrow(inp);
           updatePlanKpi();
         });
         wrap.appendChild(row);
+        // 문서에 붙은 뒤에 높이를 재야 줄바꿈된 높이가 정확하다
+        autoGrow(inp);
       });
     });
     updatePlanKpi();
