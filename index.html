@@ -554,11 +554,16 @@
     min-width: 0;
     font-family: inherit;
     font-size: 13px;
+    line-height: 1.45;
     padding: 8px 10px;
     border: 1px solid var(--border);
     border-radius: 9px;
     background: var(--surface);
     color: var(--text);
+    resize: none;
+    overflow: hidden;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   .plan-input:focus {
@@ -1158,9 +1163,9 @@
       { key: 'p1_acct', name: '회계학', cls: 'tag-law' }
     ],
     p2: [
-      { key: 'p2_practice', name: '감정평가실무', cls: 'tag-practice' },
-      { key: 'p2_theory', name: '감정평가이론', cls: 'tag-theory' },
-      { key: 'p2_law', name: '감정평가법규', cls: 'tag-law' }
+      { key: 'p2_practice', name: '감정평가실무', cls: 'tag-practice', def: '서브 작성 및 문제풀이(1순환) · 주말은 스터디' },
+      { key: 'p2_theory', name: '감정평가이론', cls: 'tag-theory', def: '20점 목차짜기 및 의의, 두문자 외우기' },
+      { key: 'p2_law', name: '감정평가법규', cls: 'tag-law', def: '서브 정리 (특히 A급은 완벽히 정리) · 주말은 스터디' }
     ]
   };
 
@@ -1339,6 +1344,21 @@
     return [...PLAN_GROUPS.p1, ...PLAN_GROUPS.p2];
   }
 
+  // 기본 문구가 있는 과목은 저장값이 없거나 비어 있을 때만 기본 문구를 채운다.
+  // 이미 직접 입력한 값(비어 있지 않은 값)은 그대로 보존한다.
+  function seedPlanDefaults() {
+    allPlanSubjects().forEach(s => {
+      if (!s.def) return;
+      const cur = localStorage.getItem(s.key);
+      if (cur === null || cur.trim() === '') localStorage.setItem(s.key, s.def);
+    });
+  }
+
+  function autoGrow(el) {
+    el.style.height = 'auto';
+    el.style.height = el.scrollHeight + 'px';
+  }
+
   function updatePlanKpi() {
     const all = allPlanSubjects();
     const filled = all.filter(s => (localStorage.getItem(s.key) || '').trim() !== '').length;
@@ -1356,11 +1376,13 @@
         row.className = 'plan-row';
         row.innerHTML = `
           <span class="subj-tag ${s.cls}">${s.name}</span>
-          <input class="plan-input" type="text" value="${escapeAttr(val)}" placeholder="현재 하고 있는 것 입력 (예: 기본서 복습, 기출 풀이)">
+          <textarea class="plan-input" rows="1" placeholder="현재 하고 있는 것 입력 (예: 기본서 복습, 기출 풀이)">${escapeHtml(val)}</textarea>
         `;
         const inp = row.querySelector('.plan-input');
+        autoGrow(inp);
         inp.addEventListener('input', () => {
           localStorage.setItem(s.key, inp.value);
+          autoGrow(inp);
           updatePlanKpi();
         });
         wrap.appendChild(row);
@@ -1368,6 +1390,11 @@
     });
     updatePlanKpi();
   }
+
+  // 화면 폭이 바뀌면(폰 회전 등) 입력칸 높이를 다시 맞춘다
+  window.addEventListener('resize', () => {
+    document.querySelectorAll('.plan-input').forEach(el => autoGrow(el));
+  });
 
   function renderChapters() {
     const pills = document.getElementById('chapterPills');
@@ -1661,6 +1688,7 @@
   document.getElementById('kpiTheoryCh').textContent = todayChapter ? stripNo(todayChapter.name) : '휴식 (시험 없음)';
 
   renderTodos();
+  seedPlanDefaults();
   renderPlanStatus();
   renderChapters();
   renderRotationTable();
